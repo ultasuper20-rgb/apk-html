@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aktivitas Olahraga</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS Lengkap -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+        }
+        header {
+            background: linear-gradient(90deg, #1565c0, #1e88e5);
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+        .card {
+            background: rgb(255, 255, 255);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            background: #e4e4e4;
+        }
+        .card:active {
+            transform: scale(0.98);
+        }
+        #videoArea {
+            padding: 15px;
+        }
+        iframe {
+            width: 100%;
+            height: 230px;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            padding: 10px;
+        }
+        @media (min-width: 600px) {
+            .menu {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>RB+</header>
+
+<div class="menu">
+    <div class="card" onclick="playVideo('https://www.youtube.com/embed/3MasHybpqulVJ1aX')">⚽ Sepak Bola</div>
+    <div class="card" onclick="playVideo('https://www.youtube.com/embed/VIDEO_ID_2')">🏀 Basket</div>
+    <div class="card" onclick="playVideo('https://www.youtube.com/embed/VIDEO_ID_3')">🏸 Bulu Tangkis</div>
+    <div class="card" onclick="playVideo('https://www.youtube.com/embed/VIDEO_ID_4')">🏊 Renang</div>
+    <div class="card" onclick="playVideo('https://www.youtube.com/embed/VIDEO_ID_5')">🏃 Atletik</div>
+    <div class="card" onclick="playVideo('https://www.youtube.com/embed/VIDEO_ID_6')">🏐 Voli</div>
+</div>
+
+<div id="videoArea"></div>
+
+<footer>© 2025 Web Olahraga</footer>
+
+<script>
+    function playVideo(url) {
+        document.getElementById("videoArea").innerHTML = `
+            <iframe src="${url}" allowfullscreen></iframe>
+        `;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
